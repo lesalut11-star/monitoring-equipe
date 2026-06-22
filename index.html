@@ -28,572 +28,247 @@
     --radius-sm: 8px;
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
-  body {
-    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-    background: var(--bg);
-    color: var(--text);
-    font-size: 15px;
-    line-height: 1.6;
-    min-height: 100vh;
-  }
+  body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: var(--bg); color: var(--text); font-size: 15px; line-height: 1.6; min-height: 100vh; }
   .screen { display: none; }
   .screen.active { display: block; }
 
-  /* ── HEADER ── */
-  .app-header {
-    background: var(--green-mid);
-    color: #fff;
-    padding: 0;
-  }
-  .header-inner {
-    max-width: 680px;
-    margin: 0 auto;
-    padding: 1rem 1.25rem;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-  }
-  .header-logo {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-  }
-  .header-logo svg { width: 28px; height: 28px; fill: #9FE1CB; }
+  .app-header { background: var(--green-mid); color: #fff; }
+  .header-inner { max-width: 680px; margin: 0 auto; padding: 1rem 1.25rem; display: flex; align-items: center; justify-content: space-between; }
+  .header-logo { display: flex; align-items: center; gap: 10px; }
   .header-title { font-size: 16px; font-weight: 500; color: #fff; }
   .header-sub { font-size: 12px; color: rgba(255,255,255,0.7); margin-top: 1px; }
-  .btn-coach-toggle {
-    background: rgba(255,255,255,0.15);
-    border: 1px solid rgba(255,255,255,0.25);
-    color: #fff;
-    border-radius: var(--radius-sm);
-    padding: 6px 14px;
-    font-size: 13px;
-    cursor: pointer;
-  }
+  .btn-coach-toggle { background: rgba(255,255,255,0.15); border: 1px solid rgba(255,255,255,0.25); color: #fff; border-radius: var(--radius-sm); padding: 6px 14px; font-size: 13px; cursor: pointer; }
   .btn-coach-toggle:hover { background: rgba(255,255,255,0.25); }
 
-  /* ── LAYOUT ── */
   .page { max-width: 680px; margin: 0 auto; padding: 1.5rem 1.25rem 3rem; }
 
-  /* ── CARDS ── */
-  .card {
-    background: var(--card);
-    border: 0.5px solid var(--border);
-    border-radius: var(--radius);
-    padding: 1.25rem;
-    margin-bottom: 1rem;
-  }
-  .card-title {
-    font-size: 13px;
-    font-weight: 500;
-    color: var(--text-muted);
-    text-transform: uppercase;
-    letter-spacing: 0.06em;
-    margin-bottom: 1rem;
-  }
+  .card { background: var(--card); border: 0.5px solid var(--border); border-radius: var(--radius); padding: 1.25rem; margin-bottom: 1rem; }
+  .card-title { font-size: 13px; font-weight: 500; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 1rem; }
 
-  /* ── FORM ELEMENTS ── */
   select, input[type="text"], input[type="password"], input[type="date"] {
-    width: 100%;
-    border: 1px solid var(--border);
-    border-radius: var(--radius-sm);
-    padding: 10px 14px;
-    font-size: 15px;
-    background: #fff;
-    color: var(--text);
-    appearance: none;
-    -webkit-appearance: none;
-    outline: none;
-    transition: border-color .15s;
+    width: 100%; border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 10px 14px; font-size: 15px; background: #fff; color: var(--text); appearance: none; -webkit-appearance: none; outline: none; transition: border-color .15s;
   }
   select:focus, input:focus { border-color: var(--green); box-shadow: 0 0 0 3px rgba(29,158,117,0.1); }
   select { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23888' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 14px center; padding-right: 36px; }
 
-  /* ── SESSION TYPE TOGGLE ── */
-  .session-toggle {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 8px;
-    margin-bottom: 0;
-  }
-  .session-btn {
-    border: 1.5px solid var(--border);
-    border-radius: var(--radius-sm);
-    padding: 10px;
-    text-align: center;
-    cursor: pointer;
-    font-size: 14px;
-    font-weight: 500;
-    color: var(--text-muted);
-    transition: all .15s;
-    background: #fff;
-  }
-  .session-btn.active {
-    border-color: var(--green);
-    background: var(--green-light);
-    color: var(--green-mid);
-  }
+  .session-toggle { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .session-btn { border: 1.5px solid var(--border); border-radius: var(--radius-sm); padding: 10px; text-align: center; cursor: pointer; font-size: 14px; font-weight: 500; color: var(--text-muted); transition: all .15s; background: #fff; }
+  .session-btn.active { border-color: var(--green); background: var(--green-light); color: var(--green-mid); }
   .session-btn .emoji { font-size: 20px; display: block; margin-bottom: 3px; }
 
-  /* ── RPE SCALE ── */
-  .rpe-grid {
-    display: grid;
-    grid-template-columns: repeat(11, 1fr);
-    gap: 4px;
-  }
-  .rpe-btn {
-    aspect-ratio: 1;
-    border: 1.5px solid var(--border);
-    border-radius: var(--radius-sm);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 14px;
-    font-weight: 500;
-    cursor: pointer;
-    transition: all .12s;
-    background: #fff;
-    color: var(--text-muted);
-  }
+  .rpe-grid { display: grid; grid-template-columns: repeat(11, 1fr); gap: 4px; }
+  .rpe-btn { aspect-ratio: 1; border: 1.5px solid var(--border); border-radius: var(--radius-sm); display: flex; align-items: center; justify-content: center; font-size: 14px; font-weight: 500; cursor: pointer; transition: all .12s; background: #fff; color: var(--text-muted); }
   .rpe-btn:hover { border-color: var(--green); }
-  .rpe-btn.selected {
-    border-width: 2px;
-    color: #fff;
-    transform: scale(1.1);
-  }
-  .rpe-label {
-    display: flex;
-    justify-content: space-between;
-    font-size: 11px;
-    color: var(--text-muted);
-    margin-top: 6px;
-  }
+  .rpe-btn.selected { border-width: 2px; color: #fff; transform: scale(1.1); }
+  .rpe-label { display: flex; justify-content: space-between; font-size: 11px; color: var(--text-muted); margin-top: 6px; }
   .rpe-desc { font-size: 13px; color: var(--text-muted); margin-top: 8px; text-align: center; min-height: 18px; }
 
-  /* ── HOOPER SLIDERS ── */
   .hooper-item { margin-bottom: 1.25rem; }
   .hooper-item:last-child { margin-bottom: 0; }
-  .hooper-row {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    margin-bottom: 6px;
-  }
+  .hooper-row { display: flex; align-items: center; justify-content: space-between; margin-bottom: 6px; }
   .hooper-label { font-size: 14px; font-weight: 500; }
   .hooper-sub { font-size: 12px; color: var(--text-muted); }
-  .hooper-value {
-    font-size: 18px;
-    font-weight: 500;
-    min-width: 28px;
-    text-align: right;
-  }
-  input[type="range"] {
-    width: 100%;
-    height: 6px;
-    border-radius: 3px;
-    outline: none;
-    cursor: pointer;
-    border: none;
-    padding: 0;
-  }
-  .hooper-scale-labels {
-    display: flex;
-    justify-content: space-between;
-    font-size: 11px;
-    color: var(--text-muted);
-    margin-top: 4px;
-  }
+  .hooper-value { font-size: 18px; font-weight: 500; min-width: 28px; text-align: right; }
+  input[type="range"] { width: 100%; height: 6px; border-radius: 3px; outline: none; cursor: pointer; border: none; padding: 0; }
+  .hooper-scale-labels { display: flex; justify-content: space-between; font-size: 11px; color: var(--text-muted); margin-top: 4px; }
 
-  /* ── SUBMIT BUTTON ── */
-  .btn-submit {
-    width: 100%;
-    background: var(--green);
-    color: #fff;
-    border: none;
-    border-radius: var(--radius);
-    padding: 15px;
-    font-size: 16px;
-    font-weight: 500;
-    cursor: pointer;
-    transition: background .15s;
-    margin-top: 0.5rem;
-  }
+  .btn-submit { width: 100%; background: var(--green); color: #fff; border: none; border-radius: var(--radius); padding: 15px; font-size: 16px; font-weight: 500; cursor: pointer; transition: background .15s; margin-top: 0.5rem; }
   .btn-submit:hover { background: var(--green-mid); }
   .btn-submit:disabled { background: var(--gray); cursor: not-allowed; }
 
-  /* ── SUCCESS ── */
-  .success-card {
-    background: var(--green-light);
-    border: 1px solid rgba(29,158,117,0.25);
-    border-radius: var(--radius);
-    padding: 2rem;
-    text-align: center;
-    margin-top: 1.5rem;
-  }
+  .success-card { background: var(--green-light); border: 1px solid rgba(29,158,117,0.25); border-radius: var(--radius); padding: 2rem; text-align: center; margin-top: 1.5rem; }
   .success-icon { font-size: 48px; margin-bottom: 12px; }
   .success-title { font-size: 20px; font-weight: 500; color: var(--green-mid); margin-bottom: 6px; }
   .success-sub { font-size: 14px; color: #0F6E56; }
 
-  /* ── DASHBOARD ── */
-  .dash-nav {
-    display: flex;
-    gap: 6px;
-    margin-bottom: 1.25rem;
-    flex-wrap: wrap;
-  }
-  .dash-tab {
-    border: 1px solid var(--border);
-    border-radius: var(--radius-sm);
-    padding: 7px 16px;
-    font-size: 13px;
-    cursor: pointer;
-    background: #fff;
-    color: var(--text-muted);
-    transition: all .12s;
-  }
-  .dash-tab.active {
-    background: var(--green-mid);
-    color: #fff;
-    border-color: var(--green-mid);
-  }
+  .dash-nav { display: flex; gap: 6px; margin-bottom: 1.25rem; flex-wrap: wrap; }
+  .dash-tab { border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 7px 16px; font-size: 13px; cursor: pointer; background: #fff; color: var(--text-muted); transition: all .12s; }
+  .dash-tab.active { background: var(--green-mid); color: #fff; border-color: var(--green-mid); }
 
-  .metric-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 10px;
-    margin-bottom: 1rem;
-  }
-  .metric-card {
-    background: var(--gray-light);
-    border-radius: var(--radius-sm);
-    padding: 1rem;
-    text-align: center;
-  }
+  .metric-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 1rem; }
+  .metric-card { background: var(--gray-light); border-radius: var(--radius-sm); padding: 1rem; text-align: center; }
   .metric-label { font-size: 11px; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.05em; }
   .metric-val { font-size: 28px; font-weight: 500; line-height: 1.2; margin-top: 2px; }
 
-  .player-filter {
-    display: flex;
-    gap: 8px;
-    align-items: center;
-    margin-bottom: 1rem;
-    flex-wrap: wrap;
-  }
+  .player-filter { display: flex; gap: 8px; align-items: center; margin-bottom: 1rem; flex-wrap: wrap; }
   .player-filter select { width: auto; flex: 1; min-width: 140px; }
 
-  /* ── TABLE ── */
   .data-table { width: 100%; border-collapse: collapse; font-size: 13px; }
-  .data-table th {
-    text-align: left;
-    padding: 8px 10px;
-    font-size: 11px;
-    font-weight: 500;
-    text-transform: uppercase;
-    letter-spacing: 0.05em;
-    color: var(--text-muted);
-    border-bottom: 1px solid var(--border);
-    background: var(--gray-light);
-  }
+  .data-table th { text-align: left; padding: 8px 10px; font-size: 11px; font-weight: 500; text-transform: uppercase; letter-spacing: 0.05em; color: var(--text-muted); border-bottom: 1px solid var(--border); background: var(--gray-light); }
   .data-table td { padding: 9px 10px; border-bottom: 0.5px solid var(--border); }
   .data-table tr:last-child td { border-bottom: none; }
   .data-table tr:hover td { background: var(--gray-light); }
 
-  .badge {
-    display: inline-block;
-    padding: 3px 9px;
-    border-radius: 20px;
-    font-size: 12px;
-    font-weight: 500;
-  }
+  .badge { display: inline-block; padding: 3px 9px; border-radius: 20px; font-size: 12px; font-weight: 500; }
   .badge-green { background: var(--green-light); color: var(--green-mid); }
   .badge-amber { background: var(--amber-light); color: #854F0B; }
   .badge-red { background: var(--red-light); color: #A32D2D; }
   .badge-blue { background: var(--blue-light); color: #185FA5; }
 
-  /* ── PIN SCREEN ── */
-  .pin-card {
-    max-width: 340px;
-    margin: 3rem auto;
-    background: var(--card);
-    border: 0.5px solid var(--border);
-    border-radius: var(--radius);
-    padding: 2rem;
-    text-align: center;
-  }
+  .pin-card { max-width: 340px; margin: 3rem auto; background: var(--card); border: 0.5px solid var(--border); border-radius: var(--radius); padding: 2rem; text-align: center; }
   .pin-icon { font-size: 40px; margin-bottom: 12px; }
   .pin-title { font-size: 18px; font-weight: 500; margin-bottom: 6px; }
   .pin-sub { font-size: 13px; color: var(--text-muted); margin-bottom: 1.25rem; }
   .pin-error { color: var(--red); font-size: 13px; margin-top: 8px; }
 
-  /* ── SETUP ── */
-  .setup-section { margin-bottom: 1.25rem; }
-  .setup-label { font-size: 13px; font-weight: 500; margin-bottom: 6px; display: block; }
   .player-list { display: flex; flex-direction: column; gap: 6px; margin-bottom: 10px; }
-  .player-tag {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    background: var(--gray-light);
-    border-radius: var(--radius-sm);
-    padding: 8px 12px;
-    font-size: 14px;
-  }
-  .btn-remove {
-    background: none;
-    border: none;
-    color: var(--text-muted);
-    cursor: pointer;
-    font-size: 18px;
-    line-height: 1;
-    padding: 0 2px;
-  }
+  .player-tag { display: flex; align-items: center; justify-content: space-between; background: var(--gray-light); border-radius: var(--radius-sm); padding: 8px 12px; font-size: 14px; }
+  .btn-remove { background: none; border: none; color: var(--text-muted); cursor: pointer; font-size: 18px; line-height: 1; padding: 0 2px; }
   .btn-remove:hover { color: var(--red); }
   .add-row { display: flex; gap: 8px; }
   .add-row input { flex: 1; }
-  .btn-add {
-    background: var(--green);
-    color: #fff;
-    border: none;
-    border-radius: var(--radius-sm);
-    padding: 10px 18px;
-    font-size: 14px;
-    cursor: pointer;
-    white-space: nowrap;
-  }
-  .btn-secondary {
-    background: #fff;
-    border: 1px solid var(--border);
-    border-radius: var(--radius-sm);
-    padding: 9px 16px;
-    font-size: 14px;
-    cursor: pointer;
-    color: var(--text);
-    transition: background .12s;
-  }
+  .btn-add { background: var(--green); color: #fff; border: none; border-radius: var(--radius-sm); padding: 10px 18px; font-size: 14px; cursor: pointer; white-space: nowrap; }
+  .btn-secondary { background: #fff; border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 9px 16px; font-size: 14px; cursor: pointer; color: var(--text); }
   .btn-secondary:hover { background: var(--gray-light); }
-  .btn-danger {
-    background: var(--red-light);
-    border: 1px solid rgba(226,75,74,0.2);
-    border-radius: var(--radius-sm);
-    padding: 9px 16px;
-    font-size: 14px;
-    cursor: pointer;
-    color: #A32D2D;
-  }
+  .btn-danger { background: var(--red-light); border: 1px solid rgba(226,75,74,0.2); border-radius: var(--radius-sm); padding: 9px 16px; font-size: 14px; cursor: pointer; color: #A32D2D; }
 
-  .chart-wrap { position: relative; width: 100%; margin-top: 12px; }
-
-  /* ── WELLBEING ALERT ── */
-  .alert {
-    border-radius: var(--radius-sm);
-    padding: 10px 14px;
-    font-size: 13px;
-    margin-bottom: 8px;
-    display: flex;
-    align-items: center;
-    gap: 8px;
-  }
+  .alert { border-radius: var(--radius-sm); padding: 10px 14px; font-size: 13px; margin-bottom: 8px; display: flex; align-items: center; gap: 8px; }
   .alert-red { background: var(--red-light); color: #A32D2D; }
   .alert-amber { background: var(--amber-light); color: #854F0B; }
-  .alert-icon { font-size: 16px; }
 
-  .empty-state {
-    text-align: center;
-    padding: 2.5rem 1rem;
-    color: var(--text-muted);
-    font-size: 14px;
-  }
+  .empty-state { text-align: center; padding: 2.5rem 1rem; color: var(--text-muted); font-size: 14px; }
   .empty-state .empty-icon { font-size: 36px; margin-bottom: 8px; }
 
-  .chart-legend {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 12px;
-    font-size: 12px;
-    color: var(--text-muted);
-    margin-bottom: 8px;
-  }
-  .legend-dot {
-    width: 10px; height: 10px; border-radius: 50%; display: inline-block; margin-right: 4px; vertical-align: middle;
-  }
+  .chart-legend { display: flex; flex-wrap: wrap; gap: 12px; font-size: 12px; color: var(--text-muted); margin-bottom: 8px; }
+  .legend-dot { width: 10px; height: 10px; border-radius: 50%; display: inline-block; margin-right: 4px; vertical-align: middle; }
+
+  .loading-overlay { position: fixed; inset: 0; background: rgba(255,255,255,0.85); display: flex; flex-direction: column; align-items: center; justify-content: center; z-index: 999; gap: 12px; }
+  .spinner { width: 36px; height: 36px; border: 3px solid var(--green-light); border-top-color: var(--green); border-radius: 50%; animation: spin 0.8s linear infinite; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .loading-text { font-size: 14px; color: var(--text-muted); }
+
+  .sync-badge { display: inline-flex; align-items: center; gap: 5px; font-size: 11px; padding: 3px 10px; border-radius: 20px; }
+  .sync-ok { background: var(--green-light); color: var(--green-mid); }
+  .sync-err { background: var(--red-light); color: #A32D2D; }
+  .sync-loading { background: var(--amber-light); color: #854F0B; }
+
+  /* Setup URL box */
+  .url-box { background: var(--gray-light); border-radius: var(--radius-sm); padding: 10px 14px; font-size: 12px; font-family: monospace; word-break: break-all; color: var(--text-muted); margin-top: 8px; }
+  .step-block { border-left: 3px solid var(--green); padding-left: 12px; margin-bottom: 14px; }
+  .step-num { font-size: 11px; font-weight: 500; color: var(--green); text-transform: uppercase; letter-spacing: 0.05em; }
+  .step-text { font-size: 13px; margin-top: 2px; }
 
   @media (max-width: 480px) {
     .rpe-btn { font-size: 12px; }
-    .metric-grid { grid-template-columns: repeat(3, 1fr); }
     .metric-val { font-size: 22px; }
-    .header-inner { padding: 0.875rem 1rem; }
     .page { padding: 1rem 1rem 3rem; }
   }
 </style>
 </head>
 <body>
 
-<!-- ══════════════════════════════════════════════════════════════════ -->
-<!-- SCREEN 1 : FORMULAIRE JOUEUR -->
-<!-- ══════════════════════════════════════════════════════════════════ -->
+<!-- LOADING OVERLAY -->
+<div id="loading-overlay" class="loading-overlay" style="display:none;">
+  <div class="spinner"></div>
+  <div class="loading-text" id="loading-text">Connexion...</div>
+</div>
+
+<!-- ══ SCREEN 1: FORMULAIRE JOUEUR ══ -->
 <div id="screen-form" class="screen active">
   <div class="app-header">
     <div class="header-inner">
       <div class="header-logo">
-        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 14H9V8h2v8zm4 0h-2V8h2v8z"/></svg>
         <div>
           <div class="header-title" id="team-name-header">Mon Équipe</div>
           <div class="header-sub">Monitoring de la charge</div>
         </div>
       </div>
-      <button class="btn-coach-toggle" onclick="showCoachLogin()">🔒 Coach</button>
+      <button class="btn-coach-toggle" onclick="showCoachLogin()">🔒 Staff</button>
     </div>
   </div>
-
   <div class="page">
+    <!-- CONFIG REQUIRED -->
+    <div id="config-required" style="display:none;">
+      <div class="card" style="text-align:center;padding:2rem;">
+        <div style="font-size:36px;margin-bottom:12px;">⚙️</div>
+        <div style="font-size:16px;font-weight:500;margin-bottom:8px;">Configuration requise</div>
+        <div style="font-size:13px;color:var(--text-muted);">Le coach doit connecter Google Sheets.<br>Accès Staff → Configuration.</div>
+      </div>
+    </div>
+
     <div id="form-content">
-      <!-- JOUEUR -->
       <div class="card">
         <div class="card-title">Qui es-tu ?</div>
-        <select id="player-select" onchange="updatePlayerSelect()">
+        <select id="player-select" onchange="checkCanSubmit()">
           <option value="">— Sélectionne ton nom —</option>
         </select>
       </div>
-
-      <!-- DATE -->
       <div class="card">
         <div class="card-title">Date</div>
         <input type="date" id="entry-date" />
       </div>
-
-      <!-- TYPE DE SÉANCE -->
       <div class="card">
         <div class="card-title">Type de séance</div>
         <div class="session-toggle">
-          <div class="session-btn active" data-type="Entraînement" onclick="selectSession(this)">
-            <span class="emoji">⚽</span>Entraînement
-          </div>
-          <div class="session-btn" data-type="Match" onclick="selectSession(this)">
-            <span class="emoji">🏆</span>Match
-          </div>
+          <div class="session-btn active" data-type="Entraînement" onclick="selectSession(this)"><span class="emoji">⚽</span>Entraînement</div>
+          <div class="session-btn" data-type="Match" onclick="selectSession(this)"><span class="emoji">🏆</span>Match</div>
         </div>
       </div>
-
-      <!-- RPE -->
       <div class="card">
         <div class="card-title">RPE — Perception de l'effort (Borg CR-10)</div>
         <div class="rpe-grid" id="rpe-grid"></div>
-        <div class="rpe-label">
-          <span>Repos total</span>
-          <span>Effort maximal</span>
-        </div>
+        <div class="rpe-label"><span>Repos total</span><span>Effort maximal</span></div>
         <div class="rpe-desc" id="rpe-desc">Sélectionne ton niveau d'effort</div>
       </div>
-
-      <!-- HOOPER INDEX -->
       <div class="card">
         <div class="card-title">Indice de Hooper — Bien-être (1 = très bien · 7 = très mal)</div>
-
         <div class="hooper-item">
-          <div class="hooper-row">
-            <div>
-              <div class="hooper-label">😴 Qualité du sommeil</div>
-              <div class="hooper-sub">As-tu bien dormi ?</div>
-            </div>
-            <div class="hooper-value" id="val-sleep" style="color:var(--green)">4</div>
-          </div>
+          <div class="hooper-row"><div><div class="hooper-label">😴 Qualité du sommeil</div><div class="hooper-sub">As-tu bien dormi ?</div></div><div class="hooper-value" id="val-sleep">4</div></div>
           <input type="range" min="1" max="7" value="4" id="slider-sleep" oninput="updateHooper(this,'val-sleep')">
           <div class="hooper-scale-labels"><span>Très bien</span><span>Très mal</span></div>
         </div>
-
         <div class="hooper-item">
-          <div class="hooper-row">
-            <div>
-              <div class="hooper-label">🔋 Fatigue générale</div>
-              <div class="hooper-sub">Comment te sens-tu physiquement ?</div>
-            </div>
-            <div class="hooper-value" id="val-fatigue" style="color:var(--green)">4</div>
-          </div>
+          <div class="hooper-row"><div><div class="hooper-label">🔋 Fatigue générale</div><div class="hooper-sub">Comment te sens-tu physiquement ?</div></div><div class="hooper-value" id="val-fatigue">4</div></div>
           <input type="range" min="1" max="7" value="4" id="slider-fatigue" oninput="updateHooper(this,'val-fatigue')">
           <div class="hooper-scale-labels"><span>Pas fatigué</span><span>Épuisé</span></div>
         </div>
-
         <div class="hooper-item">
-          <div class="hooper-row">
-            <div>
-              <div class="hooper-label">😰 Stress / Humeur</div>
-              <div class="hooper-sub">Niveau de stress général ?</div>
-            </div>
-            <div class="hooper-value" id="val-stress" style="color:var(--green)">4</div>
-          </div>
+          <div class="hooper-row"><div><div class="hooper-label">😰 Stress / Humeur</div><div class="hooper-sub">Niveau de stress général ?</div></div><div class="hooper-value" id="val-stress">4</div></div>
           <input type="range" min="1" max="7" value="4" id="slider-stress" oninput="updateHooper(this,'val-stress')">
           <div class="hooper-scale-labels"><span>Très calme</span><span>Très stressé</span></div>
         </div>
-
         <div class="hooper-item">
-          <div class="hooper-row">
-            <div>
-              <div class="hooper-label">💪 Douleurs musculaires</div>
-              <div class="hooper-sub">Courbatures / douleurs ?</div>
-            </div>
-            <div class="hooper-value" id="val-soreness" style="color:var(--green)">4</div>
-          </div>
+          <div class="hooper-row"><div><div class="hooper-label">💪 Douleurs musculaires</div><div class="hooper-sub">Courbatures / douleurs ?</div></div><div class="hooper-value" id="val-soreness">4</div></div>
           <input type="range" min="1" max="7" value="4" id="slider-soreness" oninput="updateHooper(this,'val-soreness')">
           <div class="hooper-scale-labels"><span>Aucune douleur</span><span>Très douloureux</span></div>
         </div>
-
-        <!-- Hooper Total -->
         <div style="background:var(--gray-light);border-radius:var(--radius-sm);padding:12px 16px;display:flex;align-items:center;justify-content:space-between;margin-top:4px;">
-          <div>
-            <div style="font-size:13px;font-weight:500;">Indice de Hooper total</div>
-            <div style="font-size:12px;color:var(--text-muted);">Somme des 4 items (4–28)</div>
-          </div>
+          <div><div style="font-size:13px;font-weight:500;">Indice de Hooper total</div><div style="font-size:12px;color:var(--text-muted);">Somme des 4 items (4–28)</div></div>
           <div style="font-size:26px;font-weight:500;" id="hooper-total">16</div>
         </div>
       </div>
-
-      <!-- REMARQUE -->
       <div class="card">
         <div class="card-title">Remarque (optionnel)</div>
         <input type="text" id="note-field" placeholder="Blessure, fatigue particulière, ressenti..." />
       </div>
-
-      <button class="btn-submit" id="submit-btn" onclick="submitEntry()" disabled>
-        Envoyer ma réponse
-      </button>
+      <button class="btn-submit" id="submit-btn" onclick="submitEntry()" disabled>Envoyer ma réponse</button>
     </div>
 
-    <!-- SUCCESS -->
     <div id="success-view" style="display:none;">
       <div class="success-card">
         <div class="success-icon">✅</div>
         <div class="success-title">Réponse enregistrée !</div>
         <div class="success-sub" id="success-detail"></div>
       </div>
-      <button class="btn-submit" style="margin-top:1rem;" onclick="resetForm()">
-        Nouvelle saisie
-      </button>
+      <button class="btn-submit" style="margin-top:1rem;" onclick="resetForm()">Nouvelle saisie</button>
     </div>
   </div>
 </div>
 
-<!-- ══════════════════════════════════════════════════════════════════ -->
-<!-- SCREEN 2 : LOGIN COACH -->
-<!-- ══════════════════════════════════════════════════════════════════ -->
+<!-- ══ SCREEN 2: LOGIN STAFF ══ -->
 <div id="screen-login" class="screen">
   <div class="app-header">
     <div class="header-inner">
-      <div class="header-logo">
-        <div>
-          <div class="header-title">Espace Coach</div>
-        </div>
-      </div>
+      <div><div class="header-title">Espace Staff</div></div>
       <button class="btn-coach-toggle" onclick="showForm()">← Retour</button>
     </div>
   </div>
   <div class="page">
     <div class="pin-card">
       <div class="pin-icon">🔒</div>
-      <div class="pin-title">Accès Coach</div>
+      <div class="pin-title">Accès Staff</div>
       <div class="pin-sub">Code PIN à 4 chiffres</div>
-      <input type="password" id="pin-input" placeholder="••••" maxlength="4" pattern="\d{4}"
-        style="text-align:center;font-size:20px;letter-spacing:6px;"
-        onkeyup="if(event.key==='Enter')checkPin()" />
+      <input type="password" id="pin-input" placeholder="••••" maxlength="4" style="text-align:center;font-size:20px;letter-spacing:6px;" onkeyup="if(event.key==='Enter')checkPin()" />
       <div class="pin-error" id="pin-error" style="display:none;">Code incorrect</div>
       <button class="btn-submit" style="margin-top:1rem;" onclick="checkPin()">Entrer</button>
       <div style="font-size:12px;color:var(--text-muted);margin-top:1rem;">Code par défaut : <strong>1234</strong></div>
@@ -601,86 +276,96 @@
   </div>
 </div>
 
-<!-- ══════════════════════════════════════════════════════════════════ -->
-<!-- SCREEN 3 : DASHBOARD COACH -->
-<!-- ══════════════════════════════════════════════════════════════════ -->
+<!-- ══ SCREEN 3: DASHBOARD STAFF ══ -->
 <div id="screen-dashboard" class="screen">
   <div class="app-header">
     <div class="header-inner">
-      <div class="header-logo">
-        <div>
-          <div class="header-title">Dashboard Coach</div>
-          <div class="header-sub">Monitoring longitudinal</div>
-        </div>
+      <div>
+        <div class="header-title">Dashboard Staff</div>
+        <div class="header-sub" id="sync-status-header">Chargement...</div>
       </div>
       <button class="btn-coach-toggle" onclick="showForm()">← Joueurs</button>
     </div>
   </div>
-
   <div class="page">
     <div class="dash-nav">
       <button class="dash-tab active" onclick="showDashTab('overview',this)">Vue d'ensemble</button>
       <button class="dash-tab" onclick="showDashTab('trends',this)">Tendances</button>
       <button class="dash-tab" onclick="showDashTab('rawdata',this)">Données brutes</button>
-      <button class="dash-tab" onclick="showDashTab('setup',this)">⚙ Configuration</button>
+      <button class="dash-tab" onclick="showDashTab('setup',this)">⚙ Config</button>
     </div>
 
-    <!-- TAB: OVERVIEW -->
+    <!-- OVERVIEW -->
     <div id="tab-overview">
       <div id="alerts-zone"></div>
-
       <div class="player-filter">
-        <select id="filter-player-overview" onchange="renderOverview()">
-          <option value="">Toute l'équipe</option>
-        </select>
+        <select id="filter-player-overview" onchange="renderOverview()"><option value="">Toute l'équipe</option></select>
         <select id="filter-days-overview" onchange="renderOverview()">
-          <option value="7">7 derniers jours</option>
-          <option value="14">14 jours</option>
-          <option value="30" selected>30 jours</option>
-          <option value="999">Tout</option>
+          <option value="7">7 jours</option><option value="14">14 jours</option><option value="30" selected>30 jours</option><option value="999">Tout</option>
         </select>
+        <button class="btn-secondary" onclick="refreshData(true)" style="white-space:nowrap;">🔄 Actualiser</button>
       </div>
-
       <div class="metric-grid" id="overview-metrics"></div>
-
-      <div class="card">
-        <div class="card-title">Dernières saisies</div>
-        <div id="recent-entries"></div>
-      </div>
+      <div class="card"><div class="card-title">Dernières saisies</div><div id="recent-entries"></div></div>
     </div>
 
-    <!-- TAB: TENDANCES -->
+    <!-- TRENDS -->
     <div id="tab-trends" style="display:none;">
       <div class="player-filter">
-        <select id="filter-player-trends" onchange="renderTrends()">
-          <option value="">— Sélectionner un joueur —</option>
-        </select>
+        <select id="filter-player-trends" onchange="renderTrends()"><option value="">— Sélectionner un joueur —</option></select>
         <select id="filter-days-trends" onchange="renderTrends()">
-          <option value="7">7 jours</option>
-          <option value="14">14 jours</option>
-          <option value="30" selected>30 jours</option>
-          <option value="999">Tout</option>
+          <option value="7">7 jours</option><option value="14">14 jours</option><option value="30" selected>30 jours</option><option value="999">Tout</option>
         </select>
       </div>
       <div id="trend-content"></div>
     </div>
 
-    <!-- TAB: DONNÉES BRUTES -->
+    <!-- RAW DATA -->
     <div id="tab-rawdata" style="display:none;">
       <div style="display:flex;gap:8px;margin-bottom:1rem;flex-wrap:wrap;">
-        <select id="filter-player-raw" onchange="renderRawData()" style="flex:1;min-width:140px;">
-          <option value="">Tous les joueurs</option>
-        </select>
-        <button class="btn-secondary" onclick="exportCSV()">📥 Export CSV</button>
-        <button class="btn-danger" onclick="deleteAllData()">🗑 Tout effacer</button>
+        <select id="filter-player-raw" onchange="renderRawData()" style="flex:1;min-width:140px;"><option value="">Tous les joueurs</option></select>
+        <button class="btn-secondary" onclick="exportCSV()">📥 CSV</button>
       </div>
-      <div class="card" style="overflow-x:auto;">
-        <div id="raw-data-table"></div>
-      </div>
+      <div class="card" style="overflow-x:auto;"><div id="raw-data-table"></div></div>
     </div>
 
-    <!-- TAB: SETUP -->
+    <!-- SETUP -->
     <div id="tab-setup" style="display:none;">
+
+      <!-- Google Sheets Connection -->
+      <div class="card">
+        <div class="card-title">🔗 Connexion Google Sheets</div>
+        <div id="sheets-status" style="margin-bottom:12px;"></div>
+
+        <div class="step-block">
+          <div class="step-num">Étape 1</div>
+          <div class="step-text">Ouvre <a href="https://script.google.com/home/start" target="_blank" style="color:var(--green);">Google Apps Script</a> → Nouveau projet</div>
+        </div>
+        <div class="step-block">
+          <div class="step-num">Étape 2</div>
+          <div class="step-text">Colle le code Apps Script ci-dessous et clique <strong>Déployer → Nouvelle version</strong> → <strong>Application Web</strong> → Accès : <strong>Tout le monde</strong></div>
+        </div>
+        <div class="step-block">
+          <div class="step-num">Étape 3</div>
+          <div class="step-text">Copie l'URL de déploiement et colle-la ici :</div>
+        </div>
+
+        <div class="add-row" style="margin-bottom:8px;">
+          <input type="text" id="sheets-url-input" placeholder="https://script.google.com/macros/s/.../exec" />
+          <button class="btn-add" onclick="saveAndTestSheetsUrl()">Tester</button>
+        </div>
+        <div id="sheets-test-result" style="font-size:13px;margin-top:6px;"></div>
+
+        <details style="margin-top:16px;">
+          <summary style="cursor:pointer;font-size:13px;font-weight:500;color:var(--green);">📋 Voir le code Apps Script à copier</summary>
+          <div style="margin-top:10px;background:#1e1e2e;border-radius:var(--radius-sm);padding:14px;overflow-x:auto;">
+            <pre id="apps-script-code" style="font-size:11px;color:#cdd6f4;white-space:pre;font-family:monospace;line-height:1.5;"></pre>
+          </div>
+          <button class="btn-secondary" style="margin-top:8px;font-size:12px;" onclick="copyAppsScript()">📋 Copier le code</button>
+        </details>
+      </div>
+
+      <!-- Team Name -->
       <div class="card">
         <div class="card-title">Nom de l'équipe</div>
         <div class="add-row">
@@ -689,6 +374,7 @@
         </div>
       </div>
 
+      <!-- Players -->
       <div class="card">
         <div class="card-title">Joueurs</div>
         <div class="player-list" id="player-list-setup"></div>
@@ -696,571 +382,470 @@
           <input type="text" id="new-player-input" placeholder="Prénom Nom" onkeyup="if(event.key==='Enter')addPlayer()" />
           <button class="btn-add" onclick="addPlayer()">+ Ajouter</button>
         </div>
+        <div style="font-size:12px;color:var(--text-muted);margin-top:8px;">Les noms sont synchronisés avec Google Sheets automatiquement.</div>
       </div>
 
+      <!-- PIN -->
       <div class="card">
-        <div class="card-title">Code PIN coach</div>
+        <div class="card-title">Code PIN staff</div>
         <div class="add-row">
-          <input type="password" id="new-pin-input" placeholder="4 chiffres" maxlength="4" pattern="\d{4}" />
+          <input type="password" id="new-pin-input" placeholder="4 chiffres" maxlength="4" />
           <button class="btn-add" onclick="savePin()">Sauvegarder</button>
         </div>
-        <div style="font-size:12px;color:var(--text-muted);margin-top:8px;">⚠️ Notez votre PIN. Si vous l'oubliez, réinitialisez le code PIN via la console (localStorage).</div>
-      </div>
-
-      <div class="card">
-        <div class="card-title">Partage du formulaire</div>
-        <div style="font-size:13px;color:var(--text-muted);margin-bottom:10px;">
-          Pour partager l'outil avec vos joueurs, hébergez ce fichier HTML sur l'une de ces plateformes gratuites :
-        </div>
-        <div style="font-size:13px;line-height:2;">
-          <div>🌐 <strong>GitHub Pages</strong> — github.com → Dépôt → Settings → Pages</div>
-          <div>🌐 <strong>Netlify Drop</strong> — app.netlify.com/drop (glisser-déposer le fichier)</div>
-          <div>🌐 <strong>Vercel</strong> — vercel.com (import depuis GitHub)</div>
-        </div>
-        <div style="margin-top:12px;padding:10px 14px;background:var(--gray-light);border-radius:var(--radius-sm);font-size:13px;">
-          ⚠️ Les données sont stockées localement sur cet appareil. Pour une utilisation en équipe, hébergez le fichier et partagez le lien. Les données seront synchronisées sur l'appareil coach.
-        </div>
+        <div style="font-size:12px;color:var(--text-muted);margin-top:8px;">Partagez ce PIN avec vos 5 membres du staff. Ils accèdent au même dashboard depuis n'importe quel appareil.</div>
       </div>
     </div>
   </div>
 </div>
 
 <script>
-// ─────────────────────────────────────────────
-// STATE & STORAGE
-// ─────────────────────────────────────────────
-const STORE_KEY = 'rpe_hooper_data';
-const CONFIG_KEY = 'rpe_hooper_config';
+// ─────────────────────────────────────────────────────────
+// CONFIG (localStorage pour PIN/players/teamName/sheetsUrl)
+// ─────────────────────────────────────────────────────────
+const CONFIG_KEY = 'rpe_cfg_v2';
+const CACHE_KEY  = 'rpe_cache_v2';
 
 function getConfig() {
-  return JSON.parse(localStorage.getItem(CONFIG_KEY) || '{"players":["Joueur 1","Joueur 2"],"pin":"1234","teamName":"Mon Équipe"}');
+  return JSON.parse(localStorage.getItem(CONFIG_KEY) || '{"players":[],"pin":"1234","teamName":"Mon Équipe","sheetsUrl":""}');
 }
-function saveConfig(cfg) { localStorage.setItem(CONFIG_KEY, JSON.stringify(cfg)); }
+function saveConfig(c) { localStorage.setItem(CONFIG_KEY, JSON.stringify(c)); }
+function getCache()    { return JSON.parse(localStorage.getItem(CACHE_KEY) || '[]'); }
+function saveCache(d)  { localStorage.setItem(CACHE_KEY, JSON.stringify(d)); }
 
-function getData() { return JSON.parse(localStorage.getItem(STORE_KEY) || '[]'); }
-function saveData(d) { localStorage.setItem(STORE_KEY, JSON.stringify(d)); }
+// ─────────────────────────────────────────────────────────
+// GOOGLE SHEETS API
+// ─────────────────────────────────────────────────────────
+function getSheetsUrl() { return getConfig().sheetsUrl || ''; }
 
-// ─────────────────────────────────────────────
-// RPE DESCRIPTORS
-// ─────────────────────────────────────────────
-const RPE_DESC = [
-  'Repos complet',
-  'Très, très léger',
-  'Léger',
-  'Modéré',
-  'Relativement intense',
-  'Intense',
-  'Très intense',
-  'Très, très intense',
-  'Extrêmement intense',
-  'Quasiment maximal',
-  'Effort maximal absolu'
-];
-
-function getRpeColor(v) {
-  if (v <= 2) return '#1D9E75';
-  if (v <= 4) return '#5DCAA5';
-  if (v <= 6) return '#EF9F27';
-  if (v <= 8) return '#D85A30';
-  return '#E24B4A';
+async function sheetsFetch(params) {
+  const url = getSheetsUrl();
+  if (!url) throw new Error('no_url');
+  const full = url + '?' + new URLSearchParams(params);
+  const res = await fetch(full);
+  if (!res.ok) throw new Error('http_' + res.status);
+  return res.json();
 }
 
+async function sheetsPost(body) {
+  const url = getSheetsUrl();
+  if (!url) throw new Error('no_url');
+  const res = await fetch(url, {
+    method: 'POST',
+    headers: { 'Content-Type': 'text/plain' },
+    body: JSON.stringify(body)
+  });
+  if (!res.ok) throw new Error('http_' + res.status);
+  return res.json();
+}
+
+// ─────────────────────────────────────────────────────────
+// DATA REFRESH
+// ─────────────────────────────────────────────────────────
+let allData = [];
+let lastRefresh = null;
+
+async function refreshData(force) {
+  const url = getSheetsUrl();
+  if (!url) { allData = []; renderOverview(); return; }
+  showLoading('Chargement des données...');
+  try {
+    const resp = await sheetsFetch({ action: 'getAll' });
+    if (resp.status === 'ok') {
+      allData = resp.data || [];
+      saveCache(allData);
+      lastRefresh = new Date();
+      document.getElementById('sync-status-header').textContent = 'Sync ' + lastRefresh.toLocaleTimeString('fr-FR', {hour:'2-digit',minute:'2-digit'});
+    }
+  } catch(e) {
+    allData = getCache();
+    document.getElementById('sync-status-header').textContent = '⚠️ Mode hors-ligne';
+  }
+  hideLoading();
+  renderOverview();
+  populatePlayerDropdowns(getConfig().players);
+}
+
+// ─────────────────────────────────────────────────────────
+// RPE
+// ─────────────────────────────────────────────────────────
+const RPE_DESC = ['Repos complet','Très, très léger','Léger','Modéré','Relativement intense','Intense','Très intense','Très, très intense','Extrêmement intense','Quasiment maximal','Effort maximal absolu'];
+function getRpeColor(v) { return v<=2?'#1D9E75':v<=4?'#5DCAA5':v<=6?'#EF9F27':v<=8?'#D85A30':'#E24B4A'; }
 let selectedRpe = null;
 let selectedSession = 'Entraînement';
 
 function buildRpeGrid() {
-  const g = document.getElementById('rpe-grid');
-  g.innerHTML = '';
-  for (let i = 0; i <= 10; i++) {
+  const g = document.getElementById('rpe-grid'); g.innerHTML = '';
+  for (let i=0;i<=10;i++) {
     const b = document.createElement('div');
-    b.className = 'rpe-btn';
-    b.textContent = i;
-    b.onclick = () => selectRpe(i);
-    g.appendChild(b);
+    b.className='rpe-btn'; b.textContent=i; b.onclick=()=>selectRpe(i); g.appendChild(b);
   }
 }
-
 function selectRpe(v) {
   selectedRpe = v;
-  const btns = document.querySelectorAll('.rpe-btn');
-  btns.forEach((b, i) => {
+  document.querySelectorAll('.rpe-btn').forEach((b,i)=>{
     b.classList.remove('selected');
-    if (i === v) {
-      b.classList.add('selected');
-      b.style.background = getRpeColor(v);
-      b.style.borderColor = getRpeColor(v);
-    } else {
-      b.style.background = '';
-      b.style.borderColor = '';
-    }
+    if(i===v){ b.classList.add('selected'); b.style.background=getRpeColor(v); b.style.borderColor=getRpeColor(v); }
+    else { b.style.background=''; b.style.borderColor=''; }
   });
-  document.getElementById('rpe-desc').textContent = v + ' — ' + RPE_DESC[v];
+  document.getElementById('rpe-desc').textContent = v+' — '+RPE_DESC[v];
   checkCanSubmit();
 }
-
 function selectSession(el) {
-  document.querySelectorAll('.session-btn').forEach(b => b.classList.remove('active'));
-  el.classList.add('active');
-  selectedSession = el.dataset.type;
+  document.querySelectorAll('.session-btn').forEach(b=>b.classList.remove('active'));
+  el.classList.add('active'); selectedSession=el.dataset.type;
 }
-
-// ─────────────────────────────────────────────
-// HOOPER
-// ─────────────────────────────────────────────
 function updateHooper(slider, valId) {
-  const v = parseInt(slider.value);
-  const el = document.getElementById(valId);
-  el.textContent = v;
-  el.style.color = v <= 2 ? '#1D9E75' : v <= 4 ? '#5DCAA5' : v <= 5 ? '#EF9F27' : '#E24B4A';
+  const v=parseInt(slider.value);
+  const el=document.getElementById(valId);
+  el.textContent=v; el.style.color=v<=2?'#1D9E75':v<=4?'#5DCAA5':v<=5?'#EF9F27':'#E24B4A';
   updateHooperTotal();
 }
-
 function updateHooperTotal() {
-  const total = ['sleep','fatigue','stress','soreness'].reduce((s,k) => s + parseInt(document.getElementById('slider-'+k).value), 0);
-  const el = document.getElementById('hooper-total');
-  el.textContent = total;
-  el.style.color = total <= 12 ? '#1D9E75' : total <= 18 ? '#EF9F27' : '#E24B4A';
+  const total=['sleep','fatigue','stress','soreness'].reduce((s,k)=>s+parseInt(document.getElementById('slider-'+k).value),0);
+  const el=document.getElementById('hooper-total');
+  el.textContent=total; el.style.color=total<=12?'#1D9E75':total<=18?'#EF9F27':'#E24B4A';
 }
-
-function getHooperValues() {
-  return {
-    sleep: parseInt(document.getElementById('slider-sleep').value),
-    fatigue: parseInt(document.getElementById('slider-fatigue').value),
-    stress: parseInt(document.getElementById('slider-stress').value),
-    soreness: parseInt(document.getElementById('slider-soreness').value)
-  };
-}
-
-// ─────────────────────────────────────────────
-// FORM LOGIC
-// ─────────────────────────────────────────────
-function updatePlayerSelect() { checkCanSubmit(); }
-
 function checkCanSubmit() {
-  const player = document.getElementById('player-select').value;
-  const btn = document.getElementById('submit-btn');
-  btn.disabled = !(player && selectedRpe !== null);
+  const p=document.getElementById('player-select').value;
+  document.getElementById('submit-btn').disabled=!(p&&selectedRpe!==null);
 }
 
-function submitEntry() {
-  const player = document.getElementById('player-select').value;
-  if (!player || selectedRpe === null) return;
-  const hooper = getHooperValues();
-  const entry = {
-    id: Date.now(),
-    date: document.getElementById('entry-date').value || new Date().toISOString().slice(0,10),
-    player,
-    session: selectedSession,
-    rpe: selectedRpe,
-    hooper_sleep: hooper.sleep,
-    hooper_fatigue: hooper.fatigue,
-    hooper_stress: hooper.stress,
-    hooper_soreness: hooper.soreness,
-    hooper_total: hooper.sleep + hooper.fatigue + hooper.stress + hooper.soreness,
-    note: document.getElementById('note-field').value.trim(),
-    ts: new Date().toISOString()
+// ─────────────────────────────────────────────────────────
+// SUBMIT
+// ─────────────────────────────────────────────────────────
+async function submitEntry() {
+  const player=document.getElementById('player-select').value;
+  if(!player||selectedRpe===null) return;
+  const h=['sleep','fatigue','stress','soreness'].reduce((o,k)=>{o[k]=parseInt(document.getElementById('slider-'+k).value);return o;},{});
+  const entry={
+    date: document.getElementById('entry-date').value||new Date().toISOString().slice(0,10),
+    player, session: selectedSession, rpe: selectedRpe,
+    hooper_sleep:h.sleep, hooper_fatigue:h.fatigue, hooper_stress:h.stress, hooper_soreness:h.soreness,
+    hooper_total:h.sleep+h.fatigue+h.stress+h.soreness,
+    note:document.getElementById('note-field').value.trim(),
+    ts:new Date().toISOString()
   };
-  const data = getData();
-  data.push(entry);
-  saveData(data);
 
-  document.getElementById('form-content').style.display = 'none';
-  document.getElementById('success-view').style.display = 'block';
-  document.getElementById('success-detail').textContent =
-    player + ' · ' + entry.session + ' · RPE ' + entry.rpe + ' · Hooper ' + entry.hooper_total + '/28';
+  showLoading('Envoi en cours...');
+  try {
+    const resp = await sheetsPost({ action:'addEntry', entry });
+    if (resp.status==='ok') {
+      // update cache
+      const cache=getCache(); cache.push(entry); saveCache(cache); allData.push(entry);
+    }
+  } catch(e) {
+    // offline: save to cache only
+    const cache=getCache(); cache.push({...entry,_pending:true}); saveCache(cache); allData.push(entry);
+  }
+  hideLoading();
+  document.getElementById('form-content').style.display='none';
+  document.getElementById('success-view').style.display='block';
+  document.getElementById('success-detail').textContent=player+' · '+selectedSession+' · RPE '+selectedRpe+' · Hooper '+entry.hooper_total+'/28';
 }
 
 function resetForm() {
-  selectedRpe = null;
-  document.getElementById('player-select').value = '';
-  ['sleep','fatigue','stress','soreness'].forEach(k => {
-    document.getElementById('slider-'+k).value = 4;
-    updateHooper(document.getElementById('slider-'+k), 'val-'+k);
+  selectedRpe=null;
+  document.getElementById('player-select').value='';
+  ['sleep','fatigue','stress','soreness'].forEach(k=>{
+    document.getElementById('slider-'+k).value=4;
+    updateHooper(document.getElementById('slider-'+k),'val-'+k);
   });
   buildRpeGrid();
-  document.getElementById('rpe-desc').textContent = 'Sélectionne ton niveau d\'effort';
-  document.getElementById('note-field').value = '';
-  document.getElementById('entry-date').value = new Date().toISOString().slice(0,10);
-  document.getElementById('form-content').style.display = 'block';
-  document.getElementById('success-view').style.display = 'none';
+  document.getElementById('rpe-desc').textContent="Sélectionne ton niveau d'effort";
+  document.getElementById('note-field').value='';
+  document.getElementById('entry-date').value=new Date().toISOString().slice(0,10);
+  document.getElementById('form-content').style.display='block';
+  document.getElementById('success-view').style.display='none';
   checkCanSubmit();
 }
 
-// ─────────────────────────────────────────────
-// NAVIGATION
-// ─────────────────────────────────────────────
-function showScreen(id) {
-  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
-  document.getElementById(id).classList.add('active');
-}
+// ─────────────────────────────────────────────────────────
+// NAV
+// ─────────────────────────────────────────────────────────
+function showScreen(id) { document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active')); document.getElementById(id).classList.add('active'); }
 function showForm() { showScreen('screen-form'); }
 function showCoachLogin() { showScreen('screen-login'); document.getElementById('pin-input').value=''; document.getElementById('pin-error').style.display='none'; }
 function checkPin() {
-  const pin = document.getElementById('pin-input').value;
-  const cfg = getConfig();
-  if (pin === cfg.pin) {
-    showScreen('screen-dashboard');
-    renderDashboard();
-  } else {
-    document.getElementById('pin-error').style.display = 'block';
-  }
+  const pin=document.getElementById('pin-input').value;
+  if(pin===getConfig().pin){ showScreen('screen-dashboard'); refreshData(true); renderSetup(); }
+  else document.getElementById('pin-error').style.display='block';
+}
+function showDashTab(tab,el) {
+  ['overview','trends','rawdata','setup'].forEach(t=>{ document.getElementById('tab-'+t).style.display=t===tab?'':'none'; });
+  document.querySelectorAll('.dash-tab').forEach(b=>b.classList.remove('active')); el.classList.add('active');
+  if(tab==='trends') renderTrends();
+  if(tab==='rawdata') renderRawData();
+  if(tab==='setup') renderSetup();
+  if(tab==='overview') renderOverview();
 }
 
-function showDashTab(tab, el) {
-  ['overview','trends','rawdata','setup'].forEach(t => {
-    document.getElementById('tab-'+t).style.display = t===tab ? '' : 'none';
-  });
-  document.querySelectorAll('.dash-tab').forEach(b => b.classList.remove('active'));
-  el.classList.add('active');
-  if (tab==='trends') renderTrends();
-  if (tab==='rawdata') renderRawData();
-  if (tab==='setup') renderSetup();
-  if (tab==='overview') renderOverview();
-}
-
-// ─────────────────────────────────────────────
-// DASHBOARD
-// ─────────────────────────────────────────────
-let trendChart = null;
-
-function renderDashboard() {
-  const cfg = getConfig();
-  populatePlayerDropdowns(cfg.players);
-  renderOverview();
-}
-
-function populatePlayerDropdowns(players) {
-  ['filter-player-overview','filter-player-trends','filter-player-raw'].forEach(id => {
-    const sel = document.getElementById(id);
-    const cur = sel.value;
-    const opts = sel.querySelectorAll('option:not(:first-child)');
-    opts.forEach(o => o.remove());
-    players.forEach(p => {
-      const o = document.createElement('option');
-      o.value = p; o.textContent = p;
-      sel.appendChild(o);
-    });
-    sel.value = cur;
-  });
-}
-
-function filterData(player, days) {
-  let data = getData();
-  if (player) data = data.filter(d => d.player === player);
-  if (days < 999) {
-    const cutoff = new Date();
-    cutoff.setDate(cutoff.getDate() - days);
-    data = data.filter(d => new Date(d.date) >= cutoff);
-  }
-  return data.sort((a,b) => new Date(a.date) - new Date(b.date));
+// ─────────────────────────────────────────────────────────
+// DASHBOARD RENDERS
+// ─────────────────────────────────────────────────────────
+function filterData(player,days) {
+  let data=[...allData];
+  if(player) data=data.filter(d=>d.player===player);
+  if(days<999){ const c=new Date(); c.setDate(c.getDate()-days); data=data.filter(d=>new Date(d.date)>=c); }
+  return data.sort((a,b)=>new Date(a.date)-new Date(b.date));
 }
 
 function renderOverview() {
-  const player = document.getElementById('filter-player-overview').value;
-  const days = parseInt(document.getElementById('filter-days-overview').value);
-  const data = filterData(player, days);
+  const player=document.getElementById('filter-player-overview').value;
+  const days=parseInt(document.getElementById('filter-days-overview').value);
+  const data=filterData(player,days);
+  // Alerts (last 48h)
+  const cutoff48=new Date(); cutoff48.setDate(cutoff48.getDate()-2);
+  const recent48=allData.filter(d=>new Date(d.date)>=cutoff48);
+  const az=document.getElementById('alerts-zone'); az.innerHTML='';
+  recent48.filter(d=>d.rpe>=8).forEach(d=>{ az.innerHTML+=`<div class="alert alert-red"><span>⚠️</span><strong>${d.player}</strong> — RPE ${d.rpe}/10 le ${d.date}</div>`; });
+  recent48.filter(d=>d.hooper_total>=22).forEach(d=>{ az.innerHTML+=`<div class="alert alert-amber"><span>⚡</span><strong>${d.player}</strong> — Hooper ${d.hooper_total}/28 le ${d.date}</div>`; });
 
-  // ALERTS
-  const alertsZone = document.getElementById('alerts-zone');
-  alertsZone.innerHTML = '';
-  const recent = filterData('', 2);
-  const highRpe = recent.filter(d => d.rpe >= 8);
-  const highHooper = recent.filter(d => d.hooper_total >= 22);
-  highRpe.forEach(d => {
-    alertsZone.innerHTML += `<div class="alert alert-red"><span class="alert-icon">⚠️</span><strong>${d.player}</strong> — RPE ${d.rpe}/10 le ${d.date}</div>`;
+  if(!data.length){ document.getElementById('overview-metrics').innerHTML=''; document.getElementById('recent-entries').innerHTML='<div class="empty-state"><div class="empty-icon">📭</div>Aucune donnée</div>'; return; }
+  const avgRpe=(data.reduce((s,d)=>s+Number(d.rpe),0)/data.length).toFixed(1);
+  const avgH=(data.reduce((s,d)=>s+Number(d.hooper_total),0)/data.length).toFixed(1);
+  document.getElementById('overview-metrics').innerHTML=`
+    <div class="metric-card"><div class="metric-label">RPE moyen</div><div class="metric-val" style="color:${Number(avgRpe)<=4?'var(--green)':Number(avgRpe)<=7?'var(--amber)':'var(--red)'}">${avgRpe}</div></div>
+    <div class="metric-card"><div class="metric-label">Hooper moyen</div><div class="metric-val" style="color:${Number(avgH)<=14?'var(--green)':Number(avgH)<=20?'var(--amber)':'var(--red)'}">${avgH}</div></div>
+    <div class="metric-card"><div class="metric-label">Saisies</div><div class="metric-val">${data.length}</div></div>`;
+  const recent=[...data].reverse().slice(0,15);
+  let html=`<table class="data-table"><thead><tr><th>Date</th><th>Joueur</th><th>Type</th><th>RPE</th><th>Hooper</th></tr></thead><tbody>`;
+  recent.forEach(d=>{
+    const rb=d.rpe<=3?'badge-green':d.rpe<=6?'badge-amber':'badge-red';
+    const hb=d.hooper_total<=14?'badge-green':d.hooper_total<=20?'badge-amber':'badge-red';
+    html+=`<tr><td>${d.date}</td><td style="font-weight:500">${d.player}</td><td>${d.session==='Match'?'<span class="badge badge-blue">Match</span>':'<span class="badge badge-green">Entraîn.</span>'}</td><td><span class="badge ${rb}">${d.rpe}/10</span></td><td><span class="badge ${hb}">${d.hooper_total}/28</span></td></tr>`;
   });
-  highHooper.forEach(d => {
-    alertsZone.innerHTML += `<div class="alert alert-amber"><span class="alert-icon">⚡</span><strong>${d.player}</strong> — Hooper ${d.hooper_total}/28 (bien-être altéré) le ${d.date}</div>`;
-  });
-
-  // METRICS
-  if (data.length === 0) {
-    document.getElementById('overview-metrics').innerHTML = '';
-    document.getElementById('recent-entries').innerHTML = '<div class="empty-state"><div class="empty-icon">📭</div>Aucune donnée sur cette période</div>';
-    return;
-  }
-  const avgRpe = (data.reduce((s,d)=>s+d.rpe,0)/data.length).toFixed(1);
-  const avgHooper = (data.reduce((s,d)=>s+d.hooper_total,0)/data.length).toFixed(1);
-  const rpeColor = avgRpe <= 4 ? 'var(--green)' : avgRpe <= 7 ? 'var(--amber)' : 'var(--red)';
-  const hooColor = avgHooper <= 14 ? 'var(--green)' : avgHooper <= 20 ? 'var(--amber)' : 'var(--red)';
-
-  document.getElementById('overview-metrics').innerHTML = `
-    <div class="metric-card">
-      <div class="metric-label">RPE moyen</div>
-      <div class="metric-val" style="color:${rpeColor}">${avgRpe}</div>
-    </div>
-    <div class="metric-card">
-      <div class="metric-label">Hooper moyen</div>
-      <div class="metric-val" style="color:${hooColor}">${avgHooper}</div>
-    </div>
-    <div class="metric-card">
-      <div class="metric-label">Saisies</div>
-      <div class="metric-val">${data.length}</div>
-    </div>`;
-
-  // RECENT TABLE
-  const recent10 = [...data].reverse().slice(0,15);
-  let html = `<table class="data-table"><thead><tr>
-    <th>Date</th><th>Joueur</th><th>Type</th><th>RPE</th><th>Hooper</th>
-  </tr></thead><tbody>`;
-  recent10.forEach(d => {
-    const rBadge = d.rpe <= 3 ? 'badge-green' : d.rpe <= 6 ? 'badge-amber' : 'badge-red';
-    const hBadge = d.hooper_total <= 14 ? 'badge-green' : d.hooper_total <= 20 ? 'badge-amber' : 'badge-red';
-    const sType = d.session === 'Match' ? '<span class="badge badge-blue">Match</span>' : '<span class="badge badge-green">Entraîn.</span>';
-    html += `<tr>
-      <td>${d.date}</td>
-      <td style="font-weight:500">${d.player}</td>
-      <td>${sType}</td>
-      <td><span class="badge ${rBadge}">${d.rpe}/10</span></td>
-      <td><span class="badge ${hBadge}">${d.hooper_total}/28</span></td>
-    </tr>`;
-  });
-  html += '</tbody></table>';
-  document.getElementById('recent-entries').innerHTML = html;
+  document.getElementById('recent-entries').innerHTML=html+'</tbody></table>';
 }
 
 function renderTrends() {
-  const player = document.getElementById('filter-player-trends').value;
-  const days = parseInt(document.getElementById('filter-days-trends').value);
-  const container = document.getElementById('trend-content');
-
-  if (!player) {
-    container.innerHTML = '<div class="empty-state"><div class="empty-icon">👆</div>Sélectionne un joueur pour voir ses tendances</div>';
-    return;
-  }
-
-  const data = filterData(player, days);
-  if (data.length === 0) {
-    container.innerHTML = '<div class="empty-state"><div class="empty-icon">📭</div>Aucune donnée pour ' + player + '</div>';
-    return;
-  }
-
-  const labels = data.map(d => d.date.slice(5));
-  const rpeVals = data.map(d => d.rpe);
-  const hooVals = data.map(d => d.hooper_total);
-  const sleepVals = data.map(d => d.hooper_sleep);
-  const fatigueVals = data.map(d => d.hooper_fatigue);
-  const stressVals = data.map(d => d.hooper_stress);
-  const sorenessVals = data.map(d => d.hooper_soreness);
-
-  container.innerHTML = `
+  const player=document.getElementById('filter-player-trends').value;
+  const days=parseInt(document.getElementById('filter-days-trends').value);
+  const container=document.getElementById('trend-content');
+  if(!player){ container.innerHTML='<div class="empty-state"><div class="empty-icon">👆</div>Sélectionne un joueur</div>'; return; }
+  const data=filterData(player,days);
+  if(!data.length){ container.innerHTML='<div class="empty-state"><div class="empty-icon">📭</div>Aucune donnée pour '+player+'</div>'; return; }
+  const labels=data.map(d=>d.date.slice(5));
+  container.innerHTML=`
+    <div class="card"><div class="card-title">RPE — Effort perçu</div><div style="position:relative;width:100%;height:180px;"><canvas id="chart-rpe" role="img" aria-label="RPE ${player}"></canvas></div></div>
+    <div class="card"><div class="card-title">Hooper Index — Bien-être total</div><div style="position:relative;width:100%;height:180px;"><canvas id="chart-hooper" role="img" aria-label="Hooper ${player}"></canvas></div></div>
     <div class="card">
-      <div class="card-title">RPE — Effort perçu</div>
-      <div class="chart-legend">
-        <span><span class="legend-dot" style="background:#1D9E75"></span>RPE (0–10)</span>
-      </div>
-      <div class="chart-wrap" style="height:180px;"><canvas id="chart-rpe" role="img" aria-label="Évolution RPE de ${player}"></canvas></div>
-    </div>
-    <div class="card">
-      <div class="card-title">Hooper Index — Bien-être total</div>
-      <div class="chart-legend">
-        <span><span class="legend-dot" style="background:#378ADD"></span>Hooper total (4–28)</span>
-      </div>
-      <div class="chart-wrap" style="height:180px;"><canvas id="chart-hooper" role="img" aria-label="Évolution Hooper de ${player}"></canvas></div>
-    </div>
-    <div class="card">
-      <div class="card-title">Détail Hooper — Items individuels</div>
+      <div class="card-title">Détail Hooper</div>
       <div class="chart-legend">
         <span><span class="legend-dot" style="background:#3266ad"></span>Sommeil</span>
         <span><span class="legend-dot" style="background:#E24B4A"></span>Fatigue</span>
         <span><span class="legend-dot" style="background:#EF9F27"></span>Stress</span>
         <span><span class="legend-dot" style="background:#1D9E75"></span>Douleurs</span>
       </div>
-      <div class="chart-wrap" style="height:200px;"><canvas id="chart-detail" role="img" aria-label="Détail items Hooper de ${player}"></canvas></div>
+      <div style="position:relative;width:100%;height:200px;"><canvas id="chart-detail" role="img" aria-label="Détail Hooper ${player}"></canvas></div>
     </div>`;
-
-  setTimeout(() => {
-    const commonOpts = {
-      responsive: true,
-      maintainAspectRatio: false,
-      plugins: { legend: { display: false } },
-      scales: { x: { ticks: { font: { size: 11 }, autoSkip: true, maxRotation: 0 } }, y: { beginAtZero: true } }
-    };
-
-    new Chart(document.getElementById('chart-rpe'), {
-      type: 'line',
-      data: { labels, datasets: [{ label: 'RPE', data: rpeVals, borderColor: '#1D9E75', backgroundColor: 'rgba(29,158,117,0.1)', tension: 0.3, fill: true, pointRadius: 4, pointBackgroundColor: '#1D9E75' }] },
-      options: { ...commonOpts, scales: { ...commonOpts.scales, y: { min: 0, max: 10, ticks: { stepSize: 2 } } } }
-    });
-
-    new Chart(document.getElementById('chart-hooper'), {
-      type: 'line',
-      data: { labels, datasets: [{ label: 'Hooper', data: hooVals, borderColor: '#378ADD', backgroundColor: 'rgba(55,138,221,0.1)', tension: 0.3, fill: true, pointRadius: 4, pointBackgroundColor: '#378ADD' }] },
-      options: { ...commonOpts, scales: { ...commonOpts.scales, y: { min: 4, max: 28, ticks: { stepSize: 4 } } } }
-    });
-
-    new Chart(document.getElementById('chart-detail'), {
-      type: 'line',
-      data: {
-        labels,
-        datasets: [
-          { label: 'Sommeil', data: sleepVals, borderColor: '#3266ad', tension: 0.3, pointRadius: 3 },
-          { label: 'Fatigue', data: fatigueVals, borderColor: '#E24B4A', tension: 0.3, pointRadius: 3 },
-          { label: 'Stress', data: stressVals, borderColor: '#EF9F27', tension: 0.3, pointRadius: 3 },
-          { label: 'Douleurs', data: sorenessVals, borderColor: '#1D9E75', tension: 0.3, pointRadius: 3 }
-        ]
-      },
-      options: { ...commonOpts, scales: { ...commonOpts.scales, y: { min: 1, max: 7, ticks: { stepSize: 1 } } } }
-    });
-  }, 50);
+  setTimeout(()=>{
+    const opts={responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{x:{ticks:{font:{size:11},autoSkip:true,maxRotation:0}},y:{beginAtZero:true}}};
+    new Chart(document.getElementById('chart-rpe'),{type:'line',data:{labels,datasets:[{label:'RPE',data:data.map(d=>Number(d.rpe)),borderColor:'#1D9E75',backgroundColor:'rgba(29,158,117,0.1)',tension:0.3,fill:true,pointRadius:4,pointBackgroundColor:'#1D9E75'}]},options:{...opts,scales:{...opts.scales,y:{min:0,max:10,ticks:{stepSize:2}}}}});
+    new Chart(document.getElementById('chart-hooper'),{type:'line',data:{labels,datasets:[{label:'Hooper',data:data.map(d=>Number(d.hooper_total)),borderColor:'#378ADD',backgroundColor:'rgba(55,138,221,0.1)',tension:0.3,fill:true,pointRadius:4,pointBackgroundColor:'#378ADD'}]},options:{...opts,scales:{...opts.scales,y:{min:4,max:28,ticks:{stepSize:4}}}}});
+    new Chart(document.getElementById('chart-detail'),{type:'line',data:{labels,datasets:[
+      {label:'Sommeil',data:data.map(d=>Number(d.hooper_sleep)),borderColor:'#3266ad',tension:0.3,pointRadius:3},
+      {label:'Fatigue',data:data.map(d=>Number(d.hooper_fatigue)),borderColor:'#E24B4A',tension:0.3,pointRadius:3},
+      {label:'Stress',data:data.map(d=>Number(d.hooper_stress)),borderColor:'#EF9F27',tension:0.3,pointRadius:3},
+      {label:'Douleurs',data:data.map(d=>Number(d.hooper_soreness)),borderColor:'#1D9E75',tension:0.3,pointRadius:3}
+    ]},options:{...opts,scales:{...opts.scales,y:{min:1,max:7,ticks:{stepSize:1}}}}});
+  },50);
 }
 
 function renderRawData() {
-  const player = document.getElementById('filter-player-raw').value;
-  const data = filterData(player, 999).reverse();
-  const container = document.getElementById('raw-data-table');
-  if (data.length === 0) {
-    container.innerHTML = '<div class="empty-state"><div class="empty-icon">📭</div>Aucune donnée</div>';
-    return;
-  }
-  let html = `<table class="data-table"><thead><tr>
-    <th>Date</th><th>Joueur</th><th>Type</th><th>RPE</th>
-    <th>Sommeil</th><th>Fatigue</th><th>Stress</th><th>Douleurs</th><th>Hooper</th><th>Note</th>
-  </tr></thead><tbody>`;
-  data.forEach(d => {
-    html += `<tr>
-      <td>${d.date}</td>
-      <td style="font-weight:500;white-space:nowrap">${d.player}</td>
-      <td>${d.session}</td>
-      <td>${d.rpe}/10</td>
-      <td>${d.hooper_sleep}</td>
-      <td>${d.hooper_fatigue}</td>
-      <td>${d.hooper_stress}</td>
-      <td>${d.hooper_soreness}</td>
-      <td>${d.hooper_total}/28</td>
-      <td style="font-size:12px;color:var(--text-muted)">${d.note||'—'}</td>
-    </tr>`;
-  });
-  html += '</tbody></table>';
-  container.innerHTML = html;
+  const player=document.getElementById('filter-player-raw').value;
+  const data=filterData(player,999).reverse();
+  const c=document.getElementById('raw-data-table');
+  if(!data.length){ c.innerHTML='<div class="empty-state"><div class="empty-icon">📭</div>Aucune donnée</div>'; return; }
+  let html=`<table class="data-table"><thead><tr><th>Date</th><th>Joueur</th><th>Type</th><th>RPE</th><th>Sommeil</th><th>Fatigue</th><th>Stress</th><th>Douleurs</th><th>Hooper</th><th>Note</th></tr></thead><tbody>`;
+  data.forEach(d=>{ html+=`<tr><td>${d.date}</td><td style="font-weight:500;white-space:nowrap">${d.player}</td><td>${d.session}</td><td>${d.rpe}/10</td><td>${d.hooper_sleep}</td><td>${d.hooper_fatigue}</td><td>${d.hooper_stress}</td><td>${d.hooper_soreness}</td><td>${d.hooper_total}/28</td><td style="font-size:12px;color:var(--text-muted)">${d.note||'—'}</td></tr>`; });
+  c.innerHTML=html+'</tbody></table>';
 }
 
+function exportCSV() {
+  const player=document.getElementById('filter-player-raw').value;
+  const data=filterData(player,999);
+  if(!data.length){ alert('Aucune donnée.'); return; }
+  const hdr=['Date','Joueur','Type','RPE','Sommeil','Fatigue','Stress','Douleurs','Hooper_Total','Note'];
+  const rows=data.map(d=>[d.date,d.player,d.session,d.rpe,d.hooper_sleep,d.hooper_fatigue,d.hooper_stress,d.hooper_soreness,d.hooper_total,d.note||''].join(','));
+  const blob=new Blob(['\uFEFF'+[hdr.join(','),...rows].join('\n')],{type:'text/csv;charset=utf-8;'});
+  const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download='monitoring_'+new Date().toISOString().slice(0,10)+'.csv'; a.click();
+}
+
+// ─────────────────────────────────────────────────────────
+// SETUP
+// ─────────────────────────────────────────────────────────
 function renderSetup() {
-  const cfg = getConfig();
-  document.getElementById('team-name-input').value = cfg.teamName || '';
-  const list = document.getElementById('player-list-setup');
-  list.innerHTML = '';
-  cfg.players.forEach((p, i) => {
-    const div = document.createElement('div');
-    div.className = 'player-tag';
-    div.innerHTML = `<span>${p}</span><button class="btn-remove" onclick="removePlayer(${i})" title="Supprimer">×</button>`;
+  const cfg=getConfig();
+  document.getElementById('team-name-input').value=cfg.teamName||'';
+  document.getElementById('sheets-url-input').value=cfg.sheetsUrl||'';
+  const url=cfg.sheetsUrl;
+  document.getElementById('sheets-status').innerHTML=url
+    ? '<span class="sync-badge sync-ok">✓ URL configurée</span>'
+    : '<span class="sync-badge sync-err">✗ Non configuré — données non partagées</span>';
+
+  const list=document.getElementById('player-list-setup'); list.innerHTML='';
+  cfg.players.forEach((p,i)=>{
+    const div=document.createElement('div'); div.className='player-tag';
+    div.innerHTML=`<span>${p}</span><button class="btn-remove" onclick="removePlayer(${i})">×</button>`;
     list.appendChild(div);
   });
+  document.getElementById('apps-script-code').textContent=getAppsScriptCode();
 }
 
-// ─────────────────────────────────────────────
-// CONFIG ACTIONS
-// ─────────────────────────────────────────────
 function addPlayer() {
-  const input = document.getElementById('new-player-input');
-  const name = input.value.trim();
-  if (!name) return;
-  const cfg = getConfig();
-  if (cfg.players.includes(name)) { alert('Ce joueur existe déjà.'); return; }
-  cfg.players.push(name);
-  saveConfig(cfg);
-  input.value = '';
-  renderSetup();
-  refreshPlayerSelect();
+  const input=document.getElementById('new-player-input');
+  const name=input.value.trim(); if(!name) return;
+  const cfg=getConfig();
+  if(cfg.players.includes(name)){ alert('Ce joueur existe déjà.'); return; }
+  cfg.players.push(name); saveConfig(cfg); input.value='';
+  renderSetup(); refreshPlayerSelect();
 }
-
 function removePlayer(idx) {
-  const cfg = getConfig();
-  if (!confirm('Supprimer ' + cfg.players[idx] + ' ?')) return;
-  cfg.players.splice(idx, 1);
-  saveConfig(cfg);
-  renderSetup();
-  refreshPlayerSelect();
+  const cfg=getConfig();
+  if(!confirm('Supprimer '+cfg.players[idx]+' ?')) return;
+  cfg.players.splice(idx,1); saveConfig(cfg); renderSetup(); refreshPlayerSelect();
 }
-
-function savePin() {
-  const pin = document.getElementById('new-pin-input').value;
-  if (!/^\d{4}$/.test(pin)) { alert('Le PIN doit être exactement 4 chiffres.'); return; }
-  const cfg = getConfig();
-  cfg.pin = pin;
-  saveConfig(cfg);
-  document.getElementById('new-pin-input').value = '';
-  alert('PIN mis à jour avec succès !');
-}
-
 function saveTeamName() {
-  const name = document.getElementById('team-name-input').value.trim();
-  if (!name) return;
-  const cfg = getConfig();
-  cfg.teamName = name;
-  saveConfig(cfg);
-  document.getElementById('team-name-header').textContent = name;
-  alert('Nom de l\'équipe mis à jour !');
+  const name=document.getElementById('team-name-input').value.trim(); if(!name) return;
+  const cfg=getConfig(); cfg.teamName=name; saveConfig(cfg);
+  document.getElementById('team-name-header').textContent=name;
+  alert('Nom mis à jour !');
 }
-
+function savePin() {
+  const pin=document.getElementById('new-pin-input').value;
+  if(!/^\d{4}$/.test(pin)){ alert('4 chiffres requis.'); return; }
+  const cfg=getConfig(); cfg.pin=pin; saveConfig(cfg);
+  document.getElementById('new-pin-input').value='';
+  alert('PIN mis à jour !');
+}
 function refreshPlayerSelect() {
-  const cfg = getConfig();
-  const sel = document.getElementById('player-select');
-  const cur = sel.value;
-  sel.innerHTML = '<option value="">— Sélectionne ton nom —</option>';
-  cfg.players.forEach(p => {
-    const o = document.createElement('option');
-    o.value = p; o.textContent = p;
-    sel.appendChild(o);
-  });
-  sel.value = cur;
+  const cfg=getConfig();
+  const sel=document.getElementById('player-select');
+  sel.innerHTML='<option value="">— Sélectionne ton nom —</option>';
+  cfg.players.forEach(p=>{ const o=document.createElement('option'); o.value=p; o.textContent=p; sel.appendChild(o); });
   populatePlayerDropdowns(cfg.players);
 }
-
-// ─────────────────────────────────────────────
-// EXPORT CSV
-// ─────────────────────────────────────────────
-function exportCSV() {
-  const player = document.getElementById('filter-player-raw').value;
-  const data = filterData(player, 999);
-  if (data.length === 0) { alert('Aucune donnée à exporter.'); return; }
-  const headers = ['Date','Joueur','Type','RPE','Sommeil','Fatigue','Stress','Douleurs musculaires','Hooper_Total','Note'];
-  const rows = data.map(d => [d.date, d.player, d.session, d.rpe, d.hooper_sleep, d.hooper_fatigue, d.hooper_stress, d.hooper_soreness, d.hooper_total, d.note||''].join(','));
-  const csv = [headers.join(','), ...rows].join('\n');
-  const blob = new Blob(['\uFEFF'+csv], { type: 'text/csv;charset=utf-8;' });
-  const url = URL.createObjectURL(blob);
-  const a = document.createElement('a'); a.href = url;
-  a.download = 'monitoring_rpe_hooper_' + new Date().toISOString().slice(0,10) + '.csv';
-  a.click();
-  URL.revokeObjectURL(url);
+function populatePlayerDropdowns(players) {
+  ['filter-player-overview','filter-player-trends','filter-player-raw'].forEach(id=>{
+    const sel=document.getElementById(id); const cur=sel.value;
+    sel.querySelectorAll('option:not(:first-child)').forEach(o=>o.remove());
+    players.forEach(p=>{ const o=document.createElement('option'); o.value=p; o.textContent=p; sel.appendChild(o); });
+    sel.value=cur;
+  });
 }
 
-function deleteAllData() {
-  if (!confirm('Supprimer TOUTES les données de monitoring ? Cette action est irréversible.')) return;
-  saveData([]);
-  renderOverview();
-  renderRawData();
-  alert('Données effacées.');
+async function saveAndTestSheetsUrl() {
+  const url=document.getElementById('sheets-url-input').value.trim();
+  if(!url){ alert('Colle d\'abord l\'URL de déploiement Apps Script.'); return; }
+  const cfg=getConfig(); cfg.sheetsUrl=url; saveConfig(cfg);
+  const res=document.getElementById('sheets-test-result');
+  res.textContent='⏳ Test en cours...'; res.style.color='var(--amber)';
+  try {
+    const resp=await fetch(url+'?action=ping');
+    const json=await resp.json();
+    if(json.status==='ok'){
+      res.textContent='✅ Connexion réussie ! Google Sheets connecté.'; res.style.color='var(--green)';
+      renderSetup();
+    } else throw new Error();
+  } catch(e){
+    res.textContent='❌ Échec. Vérifiez l\'URL et que le déploiement est public.'; res.style.color='var(--red)';
+  }
 }
 
-// ─────────────────────────────────────────────
+function copyAppsScript() {
+  navigator.clipboard.writeText(getAppsScriptCode()).then(()=>alert('Code copié !'));
+}
+
+// ─────────────────────────────────────────────────────────
+// APPS SCRIPT CODE
+// ─────────────────────────────────────────────────────────
+function getAppsScriptCode() {
+return `const SHEET_NAME = "Monitoring";
+
+function doGet(e) {
+  const action = e.parameter.action;
+  if (action === "ping") return json({status:"ok"});
+  if (action === "getAll") return json({status:"ok", data: getAllData()});
+  return json({status:"error", message:"unknown action"});
+}
+
+function doPost(e) {
+  try {
+    const body = JSON.parse(e.postData.contents);
+    if (body.action === "addEntry") {
+      addEntry(body.entry);
+      return json({status:"ok"});
+    }
+  } catch(err) { return json({status:"error", message:err.toString()}); }
+}
+
+function json(obj) {
+  return ContentService.createTextOutput(JSON.stringify(obj))
+    .setMimeType(ContentService.MimeType.JSON);
+}
+
+function getSheet() {
+  const ss = SpreadsheetApp.getActiveSpreadsheet();
+  let sheet = ss.getSheetByName(SHEET_NAME);
+  if (!sheet) {
+    sheet = ss.insertSheet(SHEET_NAME);
+    sheet.appendRow(["Date","Joueur","Type","RPE","Sommeil","Fatigue","Stress","Douleurs","Hooper_Total","Note","Timestamp"]);
+    sheet.setFrozenRows(1);
+  }
+  return sheet;
+}
+
+function addEntry(entry) {
+  const sheet = getSheet();
+  sheet.appendRow([
+    entry.date, entry.player, entry.session,
+    entry.rpe, entry.hooper_sleep, entry.hooper_fatigue,
+    entry.hooper_stress, entry.hooper_soreness, entry.hooper_total,
+    entry.note || "", entry.ts || new Date().toISOString()
+  ]);
+}
+
+function getAllData() {
+  const sheet = getSheet();
+  const rows = sheet.getDataRange().getValues();
+  if (rows.length <= 1) return [];
+  return rows.slice(1).map(r => ({
+    date: r[0], player: r[1], session: r[2],
+    rpe: r[3], hooper_sleep: r[4], hooper_fatigue: r[5],
+    hooper_stress: r[6], hooper_soreness: r[7], hooper_total: r[8],
+    note: r[9], ts: r[10]
+  }));
+}`;
+}
+
+// ─────────────────────────────────────────────────────────
+// LOADING
+// ─────────────────────────────────────────────────────────
+function showLoading(msg) { document.getElementById('loading-overlay').style.display='flex'; document.getElementById('loading-text').textContent=msg||'Chargement...'; }
+function hideLoading() { document.getElementById('loading-overlay').style.display='none'; }
+
+// ─────────────────────────────────────────────────────────
 // INIT
-// ─────────────────────────────────────────────
+// ─────────────────────────────────────────────────────────
 (function init() {
-  const cfg = getConfig();
-
-  // Set today's date
-  document.getElementById('entry-date').value = new Date().toISOString().slice(0,10);
-
-  // Team name
-  document.getElementById('team-name-header').textContent = cfg.teamName || 'Mon Équipe';
-
-  // Build RPE
+  const cfg=getConfig();
+  document.getElementById('entry-date').value=new Date().toISOString().slice(0,10);
+  document.getElementById('team-name-header').textContent=cfg.teamName||'Mon Équipe';
   buildRpeGrid();
   updateHooperTotal();
+  ['sleep','fatigue','stress','soreness'].forEach(k=>updateHooper(document.getElementById('slider-'+k),'val-'+k));
 
-  // Populate player select
-  const sel = document.getElementById('player-select');
-  cfg.players.forEach(p => {
-    const o = document.createElement('option');
-    o.value = p; o.textContent = p;
-    sel.appendChild(o);
-  });
+  // Load players
+  const sel=document.getElementById('player-select');
+  if(cfg.players.length===0){
+    document.getElementById('config-required').style.display='block';
+    document.getElementById('form-content').style.display='none';
+  } else {
+    cfg.players.forEach(p=>{ const o=document.createElement('option'); o.value=p; o.textContent=p; sel.appendChild(o); });
+  }
 
-  // Init sliders color
-  ['sleep','fatigue','stress','soreness'].forEach(k => {
-    updateHooper(document.getElementById('slider-'+k), 'val-'+k);
-  });
+  // Load cache for offline display
+  allData=getCache();
 })();
 </script>
 </body>
